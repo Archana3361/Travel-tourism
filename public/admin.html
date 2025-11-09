@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Travel & Tourism</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/include.js"></script>
+</head>
+<body>
+  <div w3-include-html="header.html"></div>
+  <script src="js/include.js"></script>
+
+  <div class="container" style="margin-top: 120px; padding: 30px;">
+    <h1 class="section-title">Admin <span class="highlight">Dashboard</span></h1>
+
+    <div class="destinations-grid">
+      <div class="card">
+        <h3>Total Users</h3>
+        <p id="totalUsers" style="font-size: 2rem; color: #27ae60;">0</p>
+      </div>
+      <div class="card">
+        <h3>Total Bookings</h3>
+        <p id="totalBookings" style="font-size: 2rem; color: #3498db;">0</p>
+      </div>
+      <div class="card">
+        <h3>Total Revenue</h3>
+        <p id="totalRevenue" style="font-size: 2rem; color: #e74c3c;">$0</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 40px;">
+      <h2 class="section-title">Revenue by Destination</h2>
+      <canvas id="revenueChart" height="300"></canvas>
+    </div>
+
+    <div class="card" style="margin-top: 40px;">
+      <h2 class="section-title">Recent Bookings</h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #2c3e50; color: white;">
+            <th style="padding: 15px;">ID</th>
+            <th style="padding: 15px;">Name</th>
+            <th style="padding: 15px;">Destination</th>
+            <th style="padding: 15px;">Amount</th>
+            <th style="padding: 15px;">Date</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Travel & Tourism | Admin Panel</p>
+  </footer>
+
+  <script>
+    includeHTML();
+
+    setTimeout(async () => {
+      try {
+        const statsRes = await fetch('/api/admin/stats');
+        if (statsRes.status === 403) {
+          alert('Access denied. Admins only.');
+          window.location.href = 'login.html';
+          return;
+        }
+        const stats = await statsRes.json();
+
+        document.getElementById('totalUsers').textContent = stats.total_users;
+        document.getElementById('totalBookings').textContent = stats.total_bookings;
+        document.getElementById('totalRevenue').textContent = '$' + stats.total_revenue.toLocaleString();
+
+        new Chart(document.getElementById('revenueChart'), {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(stats.dest_revenue),
+            datasets: [{
+              data: Object.values(stats.dest_revenue),
+              backgroundColor: ['#27ae60', '#3498db', '#e74c3c', '#9b59b6', '#f1c40f', '#2ecc71']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+
+        const bookingsRes = await fetch('/api/admin/bookings');
+        const bookings = await bookingsRes.json();
+        const tbody = document.getElementById('bookingsTable');
+        bookings.forEach(b => {
+          tbody.innerHTML += `
+            <tr style="border-bottom: 1px solid #eee;">
+              <td style="padding: 12px;">${b.id}</td>
+              <td style="padding: 12px;">${b.name}</td>
+              <td style="padding: 12px;">${b.destination}</td>
+              <td style="padding: 12px; color: #27ae60;">$${b.total}</td>
+              <td style="padding: 12px;">${b.date}</td>
+            </tr>`;
+        });
+      } catch (err) {
+        alert('Failed to load dashboard data.');
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

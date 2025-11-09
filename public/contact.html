@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Travel & Tourism</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/include.js"></script>
+</head>
+
+<body>
+  <header
+    style="background: linear-gradient(135deg, #1e3c72, #2a5298); color:white; padding:20px 5%; position:fixed; top:0; left:0; width:100%; z-index:99999; box-shadow:0 8px 25px rgba(0,0,0,0.3); display:flex; justify-content:space-between; align-items:center; font-family:Poppins,sans-serif; min-height:80px;">
+    <h1 style="margin:0; font-size:28px; font-weight:800;">Travel & Tourism</h1>
+    <nav style="display:flex; gap:30px; align-items:center;">
+      <a href="/" style="color:white; text-decoration:none; font-weight:600; font-size:18px;">Home</a>
+      <a href="/destinations.html" style="color:white; text-decoration:none; font-weight:600;">Destinations</a>
+      <a href="/booking.html" style="color:white; text-decoration:none; font-weight:600;">Book Now</a>
+      <a href="contact.html" style="color:white; text-decoration:none; font-weight:600;">Contact Us</a>
+      <div id="loggedInLinks" style="display:none; gap:20px; align-items:center;">
+        <a href="/my-bookings.html" id="userLink"
+          style="color:#2ecc71; font-weight:bold; background:rgba(46,204,113,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">My
+          Bookings</a>
+
+        <a href="/admin.html" id="adminLink"
+          style="display:none; color:#ffc107; font-weight:bold; background:rgba(255,193,7,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">Admin
+          Panel</a>
+
+        <a href="#" onclick="handleLogout()"
+          style="color:#e74c3c; font-weight:bold; padding:10px 20px; text-decoration:none;">Logout</a>
+      </div>
+
+      <a href="login.html" id="guestLink"
+        style="background:#3498db; color:white; padding:12px 30px; border-radius:50px; font-weight:bold; text-decoration:none;">Login
+        / Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <h1>Get in <span class="highlight">Touch</span></h1>
+      <p>We’re here to help plan your perfect adventure. Reach out anytime!</p>
+    </section>
+
+    <div class="contact-container">
+
+      <!-- Contact Form -->
+      <form id="contactForm" class="contact-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" required placeholder="Inquiry">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required placeholder="Tell us how we can help..."></textarea>
+        </div>
+
+        <button type="submit">
+          Send Message
+        </button>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>We'd Love to Hear From You</h3>
+
+        <div class="info-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <h4>Our Office</h4>
+            <p>123 Travel Street, Adventure City<br>Worldwide, Planet Earth</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h4>Call Us</h4>
+            <p>+1 (555) 123-4567<br>Mon–Fri: 9AM–6PM</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h4>Email Us</h4>
+            <p>hello@traveltourism.com<br>support@traveltourism.com</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon–Sat: 8AM–8PM<br>Sunday: 10AM–6PM</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Travel & Tourism | Your Journey Starts Here</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Global function for handling Logout
+    async function handleLogout() {
+      await fetch('/api/logout');
+      localStorage.clear();
+      window.location.href = '/';
+    }
+
+    // Function to update the Nav based on local storage state
+    function updateNav() {
+      const loggedIn = localStorage.getItem('logged_in') === 'true';
+      const role = localStorage.getItem('user_role'); // 'user' or 'admin'
+
+      const guestLink = document.getElementById('guestLink');
+      const loggedInContainer = document.getElementById('loggedInLinks');
+      const adminLink = document.getElementById('adminLink');
+
+      if (!guestLink || !loggedInContainer) return; // Safety check
+
+      if (loggedIn) {
+        guestLink.style.display = 'none';
+        loggedInContainer.style.display = 'flex'; // Show My Bookings, Logout container
+
+        if (role === 'admin') {
+          if (adminLink) adminLink.style.display = 'inline-block';
+        } else {
+          if (adminLink) adminLink.style.display = 'none';
+        }
+      } else {
+        // NOTE: Your HTML structure here uses 'guestLink' as the Login button, not a container
+        guestLink.style.display = 'inline-block';
+        loggedInContainer.style.display = 'none';
+      }
+    }
+
+    // CRITICAL FIX: Call updateNav immediately. The include.js script handles the timing.
+    updateNav();
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

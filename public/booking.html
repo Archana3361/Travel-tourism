@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Trip - Travel & Tourism</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .msg {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    /* Ensure page content is below the fixed header */
+    .booking-hero {
+      margin-top: 100px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header
+    style="background: linear-gradient(135deg, #1e3c72, #2a5298); color:white; padding:20px 5%; position:fixed; top:0; left:0; width:100%; z-index:99999; box-shadow:0 8px 25px rgba(0,0,0,0.3); display:flex; justify-content:space-between; align-items:center; font-family:Poppins,sans-serif; min-height:80px;">
+    <h1 style="margin:0; font-size:28px; font-weight:800;">Travel & Tourism</h1>
+    <nav style="display:flex; gap:30px; align-items:center;">
+      <a href="/" style="color:white; text-decoration:none; font-weight:600; font-size:18px;">Home</a>
+      <a href="/destinations.html" style="color:white; text-decoration:none; font-weight:600;">Destinations</a>
+      <a href="/booking.html" style="color:white; text-decoration:none; font-weight:600;">Book Now</a>
+      <a href="contact.html" style="color:white; text-decoration:none; font-weight:600;">Contact Us</a>
+      <a href="/my-bookings.html" id="userLink"
+        style="display:none; color:#2ecc71; font-weight:bold; background:rgba(46,204,113,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">My
+        Bookings</a>
+
+      <a href="/admin.html" id="adminLink"
+        style="display:none; color:#ffc107; font-weight:bold; background:rgba(255,193,7,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">Admin
+        Panel</a>
+
+      <a href="#" onclick="handleLogout()" id="logoutLink"
+        style="display:none; color:#e74c3c; font-weight:bold; padding:10px 20px; text-decoration:none;">Logout</a>
+
+      <a href="login.html" id="loginLink"
+        style="background:#3498db; color:white; padding:12px 30px; border-radius:50px; font-weight:bold; text-decoration:none;">Login</a>
+    </nav>
+  </header>
+  <div class="booking-hero">
+    <h1>Book Your Dream Adventure</h1>
+    <p>Secure your perfect trip in minutes. Best prices, 24/7 support, instant confirmation.</p>
+    <div class="trust-badges">
+      <div class="badge">Secure Booking</div>
+      <div class="badge">Best Price Guarantee</div>
+      <div class="badge">24/7 Support</div>
+    </div>
+  </div>
+
+  <div class="booking-container">
+
+    <div class="booking-form">
+      <div class="form-header">
+        <h2>Complete Your Booking</h2>
+        <p>Fill in your details and get ready to travel!</p>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="destination">Where do you want to go?</label>
+          <input type="text" id="destination" name="destination" list="destinations-list" required
+            placeholder="Search or type any destination...">
+          <datalist id="destinations-list">
+            <option value="Bali, Indonesia">
+            <option value="Paris, France">
+            <option value="Tokyo, Japan">
+            <option value="New York, USA">
+            <option value="Santorini, Greece">
+            <option value="Machu Picchu, Peru">
+          </datalist>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <select id="guests" name="guests" required>
+              <option value="">Select</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4+ Guests</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" name="checkin" required>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" name="checkout" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Vegetarian meal, honeymoon, etc..."></textarea>
+        </div>
+
+        <button type="submit">Send Request</button>
+      </form>
+
+      <div id="msg" class="msg"></div>
+    </div>
+
+    <div class="price-summary">
+      <h3>Price Summary</h3>
+      <div class="price-item">
+        <span>Base Package</span>
+        <span id="basePrice">$999</span>
+      </div>
+      <div class="price-item">
+        <span>Guests × <span id="guestCount">1</span></span>
+        <span id="guestPrice">$0</span>
+      </div>
+      <div class="price-item">
+        <span>Tax & Fees</span>
+        <span>$89</span>
+      </div>
+      <div class="price-item total">
+        <span>Total Amount</span>
+        <span id="totalPrice">$1,088</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Travel & Tourism | Your Journey Starts Here</p>
+  </footer>
+
+  <script>
+    // === NAV FUNCTIONS (MOVED HERE TO ENSURE DEFINITION) ===
+
+    // Global function for handling Logout
+    async function handleLogout() {
+      await fetch('/api/logout');
+      localStorage.clear();
+      // Since the header is now direct, we can call updateNav
+      updateNav();
+      window.location.href = '/';
+    }
+
+    // Function to update the Nav based on local storage state
+    function updateNav() {
+      const loggedIn = localStorage.getItem('logged_in') === 'true';
+      const role = localStorage.getItem('user_role'); // 'user' or 'admin'
+
+      // Safely get all elements
+      const loginLink = document.getElementById('loginLink');
+      const userLink = document.getElementById('userLink');
+      const adminLink = document.getElementById('adminLink');
+      const logoutLink = document.getElementById('logoutLink');
+
+      // Safety check: wait for elements to exist if the script runs too fast
+      if (!loginLink || !userLink || !adminLink || !logoutLink) {
+        // If elements aren't ready, try again shortly
+        setTimeout(updateNav, 50);
+        return;
+      }
+
+      // Reset all
+      loginLink.style.display = 'none';
+      userLink.style.display = 'none';
+      adminLink.style.display = 'none';
+      logoutLink.style.display = 'none';
+
+      if (loggedIn) {
+        logoutLink.style.display = 'inline-block';
+
+        if (role === 'admin') {
+          adminLink.style.display = 'inline-block';
+          userLink.style.display = 'none'; // Only show Admin link
+        } else {
+          userLink.style.display = 'inline-block';
+          adminLink.style.display = 'none'; // Only show My Bookings link
+        }
+      } else {
+        loginLink.style.display = 'inline-block';
+      }
+    }
+
+    // Call updateNav once the page loads
+    document.addEventListener('DOMContentLoaded', updateNav);
+    // Call immediately in case DOMContentLoaded has already fired or to set initial state
+    updateNav();
+
+
+    // === BOOKING FORM LOGIC ===
+
+    const form = document.getElementById('bookingForm');
+    const msg = document.getElementById('msg');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    // Price Calculation elements
+    const basePriceEl = document.getElementById('basePrice');
+    const guestCountEl = document.getElementById('guestCount');
+    const guestPriceEl = document.getElementById('guestPrice');
+    const guestsDropdown = document.getElementById('guests');
+
+
+    // --- 1. DYNAMIC PRICE CALCULATION ---
+    function updatePrice() {
+      // Base numbers
+      const BASE_PACKAGE_PRICE = 999;
+      const PER_GUEST_PRICE = 600;
+      const TAX_FEE = 89;
+
+      // Get selected number of guests, defaulting to 1
+      // Note: We assume the first guest is included in the base price
+      const selectedGuests = parseInt(guestsDropdown.value) || 1;
+
+      // Calculate costs
+      const additionalGuests = Math.max(0, selectedGuests - 1); // 1 guest = 0 additional
+      const totalGuestPrice = additionalGuests * PER_GUEST_PRICE;
+      const finalTotal = BASE_PACKAGE_PRICE + totalGuestPrice + TAX_FEE;
+
+      // Update the display elements
+      basePriceEl.textContent = `$${BASE_PACKAGE_PRICE.toLocaleString()}`;
+      guestCountEl.textContent = selectedGuests;
+      guestPriceEl.textContent = `$${totalGuestPrice.toLocaleString()}`;
+      totalPriceEl.textContent = `$${finalTotal.toLocaleString()}`;
+    }
+
+    // Attach the function to the guests dropdown change event
+    guestsDropdown.addEventListener('change', updatePrice);
+    updatePrice(); // Initialize price display
+
+    // --- 2. FORM SUBMISSION LOGIC ---
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+
+      // ⚠️ CRITICAL: Check for login status
+      // ...
+      // Check for login status first
+      if (localStorage.getItem('logged_in') !== 'true') {
+        msg.innerHTML = '<p class="error">Error: You must be logged in.</p>';
+        return;
+      }
+      // ...
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+
+      // ⚠️ CRITICAL: Parse total price from text content (remove $ and ,)
+      const totalText = totalPriceEl.textContent;
+      data.total = parseFloat(totalText.replace('$', '').replace(/,/g, ''));
+
+      // Ensure guests is an integer
+      data.guests = parseInt(data.guests);
+
+      if (isNaN(data.total) || isNaN(data.guests)) {
+        msg.innerHTML = '<p class="error">Error: Price or Guest selection failed. Please select guests.</p>';
+        return;
+      }
+
+      try {
+        // ⚠️ CRITICAL: Correct endpoint to /api/booking (singular)
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin', 
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+          msg.innerHTML = '<p class="success">Booking Confirmed! Check My Bookings.</p>';
+          form.reset();
+          updatePrice(); // Reset price display
+        } else {
+          msg.innerHTML = `<p class="error">Error: ${result.error || `Server responded with status ${res.status}.`}</p>`;
+        }
+      } catch (err) {
+        console.error(err);
+        msg.innerHTML = '<p class="error">Network error. Check your server connection.</p>';
+      }
+    };
+  </script>
+</body>
+
+</html>

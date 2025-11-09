@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Travel & Tourism</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .about-hero {
+      height: 50vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/about-hero.avif') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+      padding: 0 5%;
+    }
+
+    .about-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .about-hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.6);
+    }
+
+    .about-content {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 5%;
+    }
+
+    .mission-vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 70px;
+    }
+
+    .mission, .vision {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .mission i, .vision i {
+      font-size: 2.5rem;
+      color: #27ae60;
+      margin-bottom: 20px;
+    }
+
+    .mission h3, .vision h3 {
+      font-size: 1.6rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .mission p, .vision p {
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin: 70px 0;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .stat-item .number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #27ae60;
+      margin-bottom: 10px;
+    }
+
+    .stat-item .label {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .team-section {
+      margin: 80px 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .team-member img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .team-info {
+      padding: 25px;
+    }
+
+    .team-info h4 {
+      font-size: 1.4rem;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .team-info p {
+      color: #27ae60;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .team-info .social {
+      margin-top: 15px;
+    }
+
+    .team-info .social a {
+      color: #777;
+      margin: 0 8px;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .team-info .social a:hover {
+      color: #27ae60;
+    }
+
+    @media (max-width: 992px) {
+      .mission-vision, .stats { grid-template-columns: 1fr; }
+      .about-hero h1 { font-size: 2.6rem; }
+      .about-hero p { font-size: 1.1rem; }
+    }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <script src="js/include.js"></script>
+</head>
+<body>
+
+  <div w3-include-html="header.html"></div>
+  <header style="background: linear-gradient(135deg, #1e3c72, #2a5298); color:white; padding:20px 5%; position:fixed; top:0; left:0; width:100%; z-index:99999; box-shadow:0 8px 25px rgba(0,0,0,0.3); display:flex; justify-content:space-between; align-items:center; font-family:Poppins,sans-serif; min-height:80px;">
+    <h1 style="margin:0; font-size:28px; font-weight:800;">Travel & Tourism</h1>
+    <nav style="display:flex; gap:30px; align-items:center;">
+      <a href="/" style="color:white; text-decoration:none; font-weight:600; font-size:18px;">Home</a>
+      <a href="/destinations.html" style="color:white; text-decoration:none; font-weight:600;">Destinations</a>
+      <a href="/booking.html" style="color:white; text-decoration:none; font-weight:600;">Book Now</a>
+      <a href="contact.html" style="color:white; text-decoration:none; font-weight:600;">Contact Us</a>
+      <div id="loggedInLinks" style="display:none; gap:20px; align-items:center;">
+        <a href="/my-bookings.html" id="userLink" style="color:#2ecc71; font-weight:bold; background:rgba(46,204,113,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">My Bookings</a>
+        
+        <a href="/admin.html" id="adminLink" style="display:none; color:#ffc107; font-weight:bold; background:rgba(255,193,7,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">Admin Panel</a>
+        
+        <a href="#" onclick="handleLogout()" style="color:#e74c3c; font-weight:bold; padding:10px 20px; text-decoration:none;">Logout</a>
+      </div>
+  
+      <a href="login.html" id="guestLink" style="background:#3498db; color:white; padding:12px 30px; border-radius:50px; font-weight:bold; text-decoration:none;">Login / Register</a>
+    </nav>
+  </header>
+  
+  <script>
+    // Global function for handling Logout
+    async function handleLogout() {
+      await fetch('/api/logout');
+      localStorage.clear();
+      window.location.href = '/';
+    }
+  
+    // Function to update the Nav based on local storage state
+    function updateNav() {
+      const loggedIn = localStorage.getItem('logged_in') === 'true';
+      const role = localStorage.getItem('user_role'); // 'user' or 'admin'
+  
+      const guestLink = document.getElementById('guestLink');
+      const loggedInContainer = document.getElementById('loggedInLinks');
+      const adminLink = document.getElementById('adminLink');
+  
+      if (!guestLink || !loggedInContainer) return; // Safety check
+  
+      if (loggedIn) {
+        guestLink.style.display = 'none';
+        loggedInContainer.style.display = 'flex'; // Show My Bookings, Logout container
+  
+        if (role === 'admin') {
+          if (adminLink) adminLink.style.display = 'inline-block';
+        } else {
+          if (adminLink) adminLink.style.display = 'none';
+        }
+      } else {
+        // NOTE: Your HTML structure here uses 'guestLink' as the Login button, not a container
+        guestLink.style.display = 'inline-block';
+        loggedInContainer.style.display = 'none';
+      }
+    }
+    
+    // CRITICAL FIX: Call updateNav immediately. The include.js script handles the timing.
+    updateNav();
+  </script>
+
+  <div class="about-hero">
+    <h1>About Our Journey</h1>
+    <p>Turning dreams into destinations since 2010. We believe travel changes lives.</p>
+  </div>
+
+  <main class="about-content">
+
+    <!-- Mission & Vision -->
+    <div class="mission-vision">
+      <div class="mission">
+        <i class="fas fa-globe"></i>
+        <h3>Our Mission</h3>
+        <p>To provide unforgettable travel experiences that inspire, connect, and enrich lives through sustainable and authentic adventures.</p>
+      </div>
+      <div class="vision">
+        <i class="fas fa-star"></i>
+        <h3>Our Vision</h3>
+        <p>A world where every traveler discovers the beauty of cultures, nature, and human connections beyond borders.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="number">15K+</div>
+        <div class="label">Happy Travelers</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">50+</div>
+        <div class="label">Destinations</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">98%</div>
+        <div class="label">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">24/7</div>
+        <div class="label">Support</div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="team-section">
+      <h2 class="section-title">Meet Our <span class="highlight">Team</span></h2>
+      <div class="team-grid">
+        
+        <div class="team-member">
+          <img src="images/team4.avif" alt="Sarah Johnson">
+          <div class="team-info">
+            <h4>Sarah Johnson</h4>
+            <p>CEO & Founder</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <img src="images/team2.avif" alt="Michael Chen">
+          <div class="team-info">
+            <h4>Michael Chen</h4>
+            <p>Tour Operations Lead</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <img src="images/team1.avif" alt="David Kumar">
+          <div class="team-info">
+            <h4>David Kumar</h4>
+            <p>Marketing Director</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Travel & Tourism University Project | Passion for Travel</p>
+  </footer>
+</body>
+</html>

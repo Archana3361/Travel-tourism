@@ -1,0 +1,9 @@
+{
+  "name": "travel-tourism",
+  "version": "1.0.0",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {}
+}

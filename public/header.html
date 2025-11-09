@@ -1,0 +1,56 @@
+<header style="background: linear-gradient(135deg, #1e3c72, #2a5298); color:white; padding:20px 5%; position:fixed; top:0; left:0; width:100%; z-index:99999; box-shadow:0 8px 25px rgba(0,0,0,0.3); display:flex; justify-content:space-between; align-items:center; font-family:Poppins,sans-serif; min-height:80px;">
+  <h1 style="margin:0; font-size:28px; font-weight:800;">Travel & Tourism</h1>
+  <nav style="display:flex; gap:30px; align-items:center;">
+    <a href="/" style="color:white; text-decoration:none; font-weight:600; font-size:18px;">Home</a>
+    <a href="/destinations.html" style="color:white; text-decoration:none; font-weight:600;">Destinations</a>
+    <a href="/booking.html" style="color:white; text-decoration:none; font-weight:600;">Book Now</a>
+
+    <div id="loggedInLinks" style="display:none; gap:20px; align-items:center;">
+        <a href="/my-bookings.html" id="userLink" style="color:#2ecc71; font-weight:bold; background:rgba(46,204,113,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">My Bookings</a>
+        
+        <a href="/admin.html" id="adminLink" style="display:none; color:#ffc107; font-weight:bold; background:rgba(255,193,7,0.2); padding:10px 20px; border-radius:50px; text-decoration:none;">Admin Panel</a>
+        
+        <a href="#" onclick="handleLogout()" style="color:#e74c3c; font-weight:bold; padding:10px 20px; text-decoration:none;">Logout</a>
+    </div>
+
+    <a href="login.html" id="guestLink" style="background:#3498db; color:white; padding:12px 30px; border-radius:50px; font-weight:bold; text-decoration:none;">Login / Register</a>
+  </nav>
+</header>
+
+<script>
+  // Global function for handling Logout
+  async function handleLogout() {
+    await fetch('/api/logout');
+    localStorage.clear();
+    window.location.href = '/';
+  }
+
+  // Function to update the Nav based on local storage state
+  function updateNav() {
+    const loggedIn = localStorage.getItem('logged_in') === 'true';
+    const role = localStorage.getItem('user_role'); // 'user' or 'admin'
+
+    const guestLink = document.getElementById('guestLink');
+    const loggedInContainer = document.getElementById('loggedInLinks');
+    const adminLink = document.getElementById('adminLink');
+
+    if (!guestLink || !loggedInContainer) return; // Safety check
+
+    if (loggedIn) {
+      guestLink.style.display = 'none';
+      loggedInContainer.style.display = 'flex'; // Show My Bookings, Logout container
+
+      if (role === 'admin') {
+        if (adminLink) adminLink.style.display = 'inline-block';
+      } else {
+        if (adminLink) adminLink.style.display = 'none';
+      }
+    } else {
+      guestLink.style.display = 'inline-block';
+      loggedInContainer.style.display = 'none';
+    }
+  }
+  
+  // CRITICAL FIX: Call updateNav immediately. The include.js script handles the timing.
+  updateNav();
+</script>
